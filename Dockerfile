@@ -2,14 +2,25 @@ FROM ubuntu:24.04
 
 # 빌드 시 워크플로가 최신 Orca 릴리스 태그를 넣어 줍니다 (예: v1.4.239)
 ARG ORCA_VERSION=latest
+# Node.js 메이저 버전 (NodeSource 저장소에서 설치, apt로 보안 업데이트 반영)
+ARG NODE_MAJOR=22
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    xvfb xauth git curl ca-certificates openssh-client jq \
+    xvfb xauth git curl ca-certificates gnupg openssh-client jq \
     build-essential python3 python3-pip python3-venv pipx \
-    nodejs npm \
     libgtk-3-0t64 libnss3 libasound2t64 libgbm1 libxss1 libxtst6 libnotify4 libsecret-1-0 \
  && rm -rf /var/lib/apt/lists/*
+
+# Node.js LTS: Ubuntu 기본 nodejs(18.x, universe)는 업스트림 지원 종료라 NodeSource 사용
+RUN install -d -m 0755 /etc/apt/keyrings \
+ && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+    | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
+ && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODE_MAJOR}.x nodistro main" \
+    > /etc/apt/sources.list.d/nodesource.list \
+ && apt-get update && apt-get install -y --no-install-recommends nodejs \
+ && rm -rf /var/lib/apt/lists/* \
+ && node --version && npm --version
 
 # Claude Code
 RUN npm install -g @anthropic-ai/claude-code

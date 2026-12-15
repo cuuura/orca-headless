@@ -10,6 +10,7 @@ Stably(Orca), Ouroboros 프로젝트와 무관합니다.
 | 구성 | 설치 방식 |
 |---|---|
 | Orca | GitHub 최신 릴리스 AppImage를 풀어서 포함 (`orca-app` 명령) |
+| Node.js | NodeSource `node_22.x` 저장소 (빌드 인자 `NODE_MAJOR`로 변경 가능) |
 | Claude Code | npm 전역 설치 |
 | Ouroboros | pipx, `[claude,tui]` extras (`ouroboros`, `ooo` 명령, TUI 모니터 포함) |
 | uv / uvx | pipx — Ouroboros 플러그인이 MCP 서버를 띄울 때 필요 |
